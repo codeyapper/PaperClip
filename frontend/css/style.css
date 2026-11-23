@@ -1,0 +1,161 @@
+
+/* 1. Basic page setup */
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #354d67;
+}
+
+
+/* 2. Navigation bar */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #354d67;
+}
+
+.login-btn {
+    background-color: #85a7c2;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+}
+
+
+/* 3. Hero section */
+
+.hero {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+
+    background-color: #edf4f9;
+    margin: 20px;
+    padding: 40px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-content h1 {
+    font-size: 36px;
+    margin: 20px 0;
+}
+
+.hero-description {
+    margin-bottom: 20px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.primary-btn,
+.secondary-btn {
+    padding: 10px 15px;
+    text-decoration: none;
+}
+
+.primary-btn {
+    background-color: #85a7c2;
+    color: white;
+}
+
+.secondary-btn {
+    background-color: white;
+    color: #354d67;
+}
+
+
+/* 4. Project preview */
+
+.project-preview {
+    flex: 1;
+}
+
+.project-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background-color: white;
+    border: 1px solid #cccccc;
+    padding: 15px;
+    margin: 15px 0;
+}
+
+.project-card p {
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.project-card a {
+    color: #526b86;
+    text-decoration: none;
+}
+
+.browse-link {
+    display: block;
+    background-color: white;
+    padding: 15px;
+    color: #526b86;
+    text-decoration: none;
+}
+
+
+/* 5. Features section */
+
+.features {
+    padding: 30px;
+}
+
+.features-description {
+    margin: 15px 0;
+}
+
+.feature-container {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.feature-card {
+    flex: 1;
+    border: 1px solid #cccccc;
+    padding: 20px;
+}
+
+.feature-card h3 {
+    margin: 15px 0;
+}
+
+
+/* 6. Footer */
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    margin-top: 20px;
+    border-top: 1px solid #cccccc;
+}
