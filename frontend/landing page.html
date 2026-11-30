@@ -1,137 +1,109 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>PaperClip | Create Together</title>
-
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PaperClip — Find projects. Build teams. Create together.</title>
+ <link rel="stylesheet" href="css/style.css" />
 </head>
-
 <body>
-
+  <div class="page-wrapper">
     <!-- Navigation Bar -->
-    <header>
-        <nav class="navbar">
-            <h2 class="logo">PaperClip</h2>
+    <header class="navbar">
+      <a href="landing page.html" class="brand-logo">PaperClip</a>
 
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#about">About</a></li>
-            </ul>
-
-            <a href="login.html" class="login-btn">Login</a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#home" class="nav-item active">Home</a>
+          <a href="#projects" class="nav-item">Projects</a>
+          <a href="#about" class="nav-item">About</a>
         </nav>
+
+        <a href="login.html" class="btn btn-primary btn-login">Login</a>
+      </div>
     </header>
 
-    <main>
+    <!-- Main Hero Section -->
+    <main id="home">
+      <section class="hero-section">
+        <!-- Soft Slate Background Block -->
+        <div class="hero-backdrop" aria-hidden="true"></div>
 
-        <!-- Hero Section -->
-        <section class="hero" id="home">
-
-            <div class="hero-content">
-                <p class="eyebrow">A SPACE TO CREATE TOGETHER</p>
-
-                <h1>
-                    Find projects.<br>
-                    Build teams.<br>
-                    Create together.
-                </h1>
-
-                <p class="hero-description">
-                    A space for students to discover projects,
-                    connect with teammates and collaborate on ideas.
-                </p>
-
-                <div class="hero-buttons">
-                    <a href="#projects" class="primary-btn">
-                        Explore Projects
-                    </a>
-
-                    <a href="#" class="secondary-btn">
-                        Get Started
-                    </a>
-                </div>
-            </div>
-
-            <!-- Project Preview -->
-            <div class="project-preview" id="projects">
-
-                <h3>Explore student projects</h3>
-                <p>A few ideas looking for a team</p>
-
-                <div class="project-card">
-                    <span>01</span>
-                    <div>
-                        <h4>Campus Connect</h4>
-                        <p>Web Development · 2 members needed</p>
-                    </div>
-                    <a href="#">View</a>
-                </div>
-
-                <div class="project-card">
-                    <span>02</span>
-                    <div>
-                        <h4>Study Buddy</h4>
-                        <p>Mobile App · 3 members needed</p>
-                    </div>
-                    <a href="#">View</a>
-                </div>
-
-                <a href="#" class="browse-link">
-                    Browse all projects <span>→</span>
-                </a>
-
-            </div>
-
-        </section>
-
-        <!-- Features Section -->
-        <section class="features" id="about">
-
-            <h2>What you can do with PaperClip</h2>
-
-            <p class="features-description">
-                Everything you need to take an idea from discovery to teamwork.
+        <div class="hero-grid">
+          <!-- Left Column -->
+          <div class="hero-copy">
+            <p class="eyebrow">A SPACE TO CREATE TOGETHER</p>
+            <h1 class="hero-title">
+              Find projects.<br />
+              Build teams.<br />
+              Create together.
+            </h1>
+            <p class="hero-subtitle">
+              A space for students to discover projects, connect with teammates and collaborate on ideas.
             </p>
 
-            <div class="feature-container">
+            <div class="hero-actions">
+              <a href="Dashboard.html" class="btn btn-primary">Explore Projects</a>
+              <a href="signup.html" class="btn btn-secondary">Get Started</a>
+            </div>
+          </div>
 
-                <div class="feature-card">
-                    <span>01</span>
-                    <h3>Discover Projects</h3>
-                    <p>Find projects that interest you and match your goals.</p>
-                </div>
-
-                <div class="feature-card">
-                    <span>02</span>
-                    <h3>Connect with Students</h3>
-                    <p>Meet people with similar interests and complementary skills.</p>
-                </div>
-
-                <div class="feature-card">
-                    <span>03</span>
-                    <h3>Build Together</h3>
-                    <p>Share tasks, work as a team and make steady progress.</p>
-                </div>
-
+          <!-- Right Column: Featured Student Projects -->
+          <aside class="featured-panel" id="projects" aria-label="Explore student projects">
+            <div class="featured-header">
+              <h2>Explore student projects</h2>
+              <p>A few ideas looking for a team</p>
             </div>
 
-        </section>
+            <div class="featured-divider"></div>
 
+            <div class="featured-list" id="featuredProjectsList">
+              <!-- Populated by js/landing.js -->
+            </div>
+
+            <a href="Dashboard.html" class="browse-all-card">
+              <span>Browse all projects</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Features Section -->
+      <section class="features-section" id="about">
+        <div class="features-header">
+          <h2>What you can do with PaperClip</h2>
+          <p>Everything you need to take an idea from discovery to teamwork.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <span class="feature-number">01</span>
+            <h3>Discover Projects</h3>
+            <p>Find projects that interest you and match your goals.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-number">02</span>
+            <h3>Connect with Students</h3>
+            <p>Meet people with similar interests and complementary skills.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-number">03</span>
+            <h3>Build Together</h3>
+            <p>Share tasks, work as a team and make steady progress.</p>
+          </article>
+        </div>
+      </section>
     </main>
 
     <!-- Footer -->
-    <footer class="footer">
-        <h3>PaperClip</h3>
-        <p>Connect. Collaborate. Create.</p>
+    <footer class="site-footer">
+      <span class="footer-brand">PaperClip</span>
+      <span class="footer-tagline">Connect. Collaborate. Create.</span>
     </footer>
-
-    <script src="js/script.js"></script>
-
+  </div>
+<script src="js/script.js"></script>
 </body>
-</html>
+</html> 

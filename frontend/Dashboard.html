@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard — PaperClip</title>
+ <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="dashboard-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" aria-label="Sidebar navigation">
+      <div>
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">p</span>
+          <span class="brand-name">paperclip</span>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-section-label">WORKSPACE</p>
+          <ul class="nav-list">
+            <li>
+              <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                <span class="nav-dot"></span>
+                <span>Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a href="#explore" class="nav-link" data-section="explore">
+                <span class="nav-dot"></span>
+                <span>Explore projects</span>
+              </a>
+            </li>
+            <li>
+              <a href="#my-projects" class="nav-link" data-section="my-projects">
+                <span class="nav-dot"></span>
+                <span>My projects</span>
+              </a>
+            </li>
+            <li>
+              <a href="#my-teams" class="nav-link" data-section="my-teams">
+                <span class="nav-dot"></span>
+                <span>My teams</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-section-label">YOUR SPACE</p>
+          <ul class="nav-list">
+            <li>
+              <a href="#profile" class="nav-link" data-section="profile">
+                <span class="nav-dot"></span>
+                <span>My profile</span>
+              </a>
+            </li>
+            <li>
+              <a href="#analytics" class="nav-link" data-section="analytics">
+                <span class="nav-dot"></span>
+                <span>Analytics</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="avatar-circle" aria-hidden="true"></div>
+        <div class="user-meta">
+          <p class="user-name">Your name</p>
+          <p class="user-role">Student account</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <span class="workspace-label">Your workspace</span>
+
+        <div class="topbar-actions">
+          <div class="search-box">
+            <input
+              type="search"
+              id="projectSearch"
+              class="search-input"
+              placeholder="Search projects"
+              aria-label="Search projects"
+            />
+          </div>
+          <button type="button" class="icon-circle" aria-label="Notifications"></button>
+          <button type="button" class="icon-circle" aria-label="Account options"></button>
+        </div>
+      </header>
+
+      <!-- Welcome Banner -->
+      <section class="welcome-banner" aria-label="Welcome message">
+        <div class="welcome-text">
+         <h1 id="greetingHeading">Good morning, <span id="userGreetingName">there</span> &#9728;&#65039;</h1>
+          <p>A little progress each day adds up. Here's your space to create.</p>
+        </div>
+
+        <div class="workspace-badge">
+          <span class="badge-eyebrow">YOUR WORKSPACE</span>
+          <span class="badge-title">Make something good.</span>
+        </div>
+      </section>
+
+      <!-- KPI Stat Cards -->
+      <section class="stats-grid" aria-label="Workspace statistics">
+        <article class="stat-card">
+          <p class="stat-label">Active projects</p>
+          <p class="stat-value" id="activeProjectsCount">03</p>
+          <p class="stat-subtext">You're making progress</p>
+        </article>
+
+        <article class="stat-card">
+          <p class="stat-label">Tasks to finish</p>
+          <p class="stat-value" id="tasksToFinishCount">05</p>
+          <p class="stat-subtext">A few things on your list</p>
+        </article>
+
+        <article class="stat-card">
+          <p class="stat-label">Team members</p>
+          <p class="stat-value" id="teamMembersCount">08</p>
+          <p class="stat-subtext">Across your project teams</p>
+        </article>
+
+        <article class="stat-card">
+          <p class="stat-label">Completed tasks</p>
+          <p class="stat-value" id="completedTasksCount">12</p>
+          <p class="stat-subtext">Nice work so far</p>
+        </article>
+      </section>
+
+      <!-- Projects Section -->
+      <section class="projects-section" aria-label="Your projects">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Your projects</h2>
+            <p class="section-subtitle">Pick up where you left off.</p>
+          </div>
+          <a href="#all-projects" class="view-all-link" id="viewAllBtn">View all &rarr;</a>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Populated by script.js -->
+        </div>
+      </section>
+
+      <!-- Bottom Split Section: Coming Up & Reminder -->
+      <section class="bottom-grid" aria-label="Upcoming tasks and reminder">
+        <div class="coming-up-card">
+          <div class="coming-up-header">
+            <h2 class="card-heading">Coming up</h2>
+            <a href="#tasks" class="see-task-link" id="seeTaskListBtn">See task list &rarr;</a>
+          </div>
+
+          <ul class="task-list" id="taskList">
+            <!-- Populated by script.js -->
+          </ul>
+        </div>
+
+        <aside class="reminder-card" aria-label="Reminder">
+          <h2 class="card-heading">A little reminder</h2>
+          <p class="reminder-lead">Good ideas grow when you share them.</p>
+          <p class="reminder-body">
+            Keep showing up, keep experimenting, and celebrate the small wins.
+          </p>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+ <script src="js/script.js"></script>
+</body>
+</html>
