@@ -526,9 +526,7 @@ body {
   letter-spacing: -0.01em;
 }
 
-.nav-group {
-  margin-bottom: 24px;
-}
+
 
 .nav-section-label {
   font-size: 0.68rem;
@@ -1051,5 +1049,211 @@ body {
   .login-container {
     margin: 24px 16px;
     padding: 24px 20px;
+  }
+}
+
+/* --- Responsive dashboard layout --- */
+
+@media (max-width: 1024px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .bottom-grid {
+    grid-template-columns: 1.4fr 1fr;
+  }
+}
+
+/* Tablet */
+@media (max-width: 720px) {
+  .dashboard-shell {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--border-card);
+    padding: 16px 20px;
+    gap: 12px;
+  }
+
+  .brand {
+    padding-bottom: 12px;
+  }
+
+  .nav-group {
+    margin-bottom: 10px;
+  }
+
+  .nav-section-label {
+    cursor: pointer;
+    padding: 10px;
+    list-style: none;
+  }
+
+  .nav-section-label::-webkit-details-marker {
+    display: none;
+  }
+
+  .nav-section-label::after {
+    content: "+";
+    float: right;
+    font-size: 1rem;
+  }
+
+  .nav-group[open] .nav-section-label::after {
+    content: "−";
+  }
+
+  .nav-list {
+    padding-bottom: 8px;
+  }
+
+  .sidebar-footer {
+    border-top: 1px solid var(--border-card);
+    padding-top: 12px;
+  }
+
+  .main-content {
+    padding: 20px 20px 32px;
+  }
+
+  .welcome-banner {
+    flex-direction: row;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .welcome-text h1 {
+    font-size: 1.2rem;
+  }
+
+  .workspace-badge {
+    padding: 10px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 560px) {
+  .sidebar {
+    padding: 14px 16px;
+  }
+
+  .brand {
+    padding-bottom: 10px;
+  }
+
+  .main-content {
+    padding: 16px;
+    gap: 18px;
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+  }
+
+  .topbar-actions {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .search-box {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .search-input {
+    width: 100%;
+  }
+
+  .search-input:focus {
+    width: 100%;
+  }
+
+  .welcome-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px;
+  }
+
+  .welcome-text h1 {
+    font-size: 1.15rem;
+  }
+
+  .welcome-text p {
+    font-size: 0.78rem;
+  }
+
+  .workspace-badge {
+    width: 100%;
+    text-align: left;
+  }
+
+  /* Statistics in a 2 by 2 layout */
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 13px;
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+  }
+
+  .stat-value {
+    font-size: 1.25rem;
+  }
+
+  .stat-subtext {
+    font-size: 0.65rem;
+  }
+
+  /* Project cards scroll horizontally */
+  .projects-grid {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 85%;
+    grid-template-columns: none;
+    overflow-x: auto;
+    gap: 12px;
+    padding-bottom: 8px;
+    scroll-snap-type: x mandatory;
+  }
+
+  .project-card {
+    scroll-snap-align: start;
+    min-width: 0;
+  }
+
+  .section-title {
+    font-size: 0.98rem;
+  }
+
+  .section-subtitle {
+    font-size: 0.72rem;
+  }
+
+  .bottom-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .coming-up-card,
+  .reminder-card {
+    padding: 16px;
+  }
+
+  .coming-up-header {
+    gap: 8px;
+    flex-wrap: wrap;
   }
 }

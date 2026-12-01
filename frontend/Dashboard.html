@@ -1,13 +1,15 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Student Dashboard — PaperClip</title>
- <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
   <div class="dashboard-shell">
+
     <!-- Left Sidebar -->
     <aside class="sidebar" aria-label="Sidebar navigation">
       <div>
@@ -16,8 +18,10 @@
           <span class="brand-name">paperclip</span>
         </div>
 
-        <div class="nav-group">
-          <p class="nav-section-label">WORKSPACE</p>
+        <!-- WORKSPACE -->
+        <details class="nav-group">
+          <summary class="nav-section-label">WORKSPACE</summary>
+
           <ul class="nav-list">
             <li>
               <a href="#dashboard" class="nav-link active" data-section="dashboard">
@@ -44,10 +48,12 @@
               </a>
             </li>
           </ul>
-        </div>
+        </details>
 
-        <div class="nav-group">
-          <p class="nav-section-label">YOUR SPACE</p>
+        <!-- YOUR SPACE -->
+        <details class="nav-group">
+          <summary class="nav-section-label">YOUR SPACE</summary>
+
           <ul class="nav-list">
             <li>
               <a href="#profile" class="nav-link" data-section="profile">
@@ -62,9 +68,11 @@
               </a>
             </li>
           </ul>
-        </div>
+        </details>
+
       </div>
 
+      <!-- Student Account -->
       <div class="sidebar-footer">
         <div class="avatar-circle" aria-hidden="true"></div>
         <div class="user-meta">
@@ -76,6 +84,7 @@
 
     <!-- Main Content Area -->
     <main class="main-content">
+
       <!-- Top Bar -->
       <header class="topbar">
         <span class="workspace-label">Your workspace</span>
@@ -98,14 +107,11 @@
       <!-- Welcome Banner -->
       <section class="welcome-banner" aria-label="Welcome message">
         <div class="welcome-text">
-         <h1 id="greetingHeading">Good morning, <span id="userGreetingName">there</span> &#9728;&#65039;</h1>
+          <h1 id="greetingHeading">Good morning, <span id="userGreetingName">there</span> &#9728;&#65039;</h1>
           <p>A little progress each day adds up. Here's your space to create.</p>
         </div>
 
-        <div class="workspace-badge">
-          <span class="badge-eyebrow">YOUR WORKSPACE</span>
-          <span class="badge-title">Make something good.</span>
-        </div>
+       
       </section>
 
       <!-- KPI Stat Cards -->
@@ -150,7 +156,7 @@
         </div>
       </section>
 
-      <!-- Bottom Split Section: Coming Up & Reminder -->
+      <!-- Coming Up & Reminder -->
       <section class="bottom-grid" aria-label="Upcoming tasks and reminder">
         <div class="coming-up-card">
           <div class="coming-up-header">
@@ -171,9 +177,10 @@
           </p>
         </aside>
       </section>
+
     </main>
   </div>
 
- <script src="js/script.js"></script>
+  <script src="js/script.js"></script>
 </body>
 </html>

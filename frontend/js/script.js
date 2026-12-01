@@ -345,3 +345,4 @@ loadLoggedInUser();
 renderProjects();
 renderTasks();
 updateTaskCounters();
+
