@@ -4,13 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PaperClip — Find projects. Build teams. Create together.</title>
- <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo/paperclip.svg" />
+  <link rel="stylesheet" href="css/legacy.css" />
 </head>
 <body>
   <div class="page-wrapper">
     <!-- Navigation Bar -->
     <header class="navbar">
-      <a href="landing page.html" class="brand-logo">PaperClip</a>
+      <a href="index.html" class="brand-logo">PaperClip</a>
 
       <div class="nav-right">
         <nav class="nav-links" aria-label="Primary navigation">
@@ -43,7 +44,7 @@
             </p>
 
             <div class="hero-actions">
-              <a href="Dashboard.html" class="btn btn-primary">Explore Projects</a>
+              <a href="app.html#explore" class="btn btn-primary">Explore Projects</a>
               <a href="signup.html" class="btn btn-secondary">Get Started</a>
             </div>
           </div>
@@ -58,10 +59,10 @@
             <div class="featured-divider"></div>
 
             <div class="featured-list" id="featuredProjectsList">
-              <!-- Populated by js/landing.js -->
+              <!-- Populated by js/pages/landing.js -->
             </div>
 
-            <a href="Dashboard.html" class="browse-all-card">
+            <a href="app.html#explore" class="browse-all-card">
               <span>Browse all projects</span>
               <span aria-hidden="true">&rarr;</span>
             </a>
@@ -104,6 +105,6 @@
       <span class="footer-tagline">Connect. Collaborate. Create.</span>
     </footer>
   </div>
-<script src="js/script.js"></script>
+  <script type="module" src="js/pages/landing.js"></script>
 </body>
-</html> 
+</html>

@@ -4,22 +4,33 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>PaperClip</title>
-  <link rel="stylesheet" href="css/design-system.css" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo/paperclip.svg" />
+  <link rel="stylesheet" href="css/main.css" />
 </head>
 <body>
   <a class="skip" href="#view">Skip to content</a>
   <div class="app">
     <aside class="rail">
-      <a class="brand" href="#home">PaperClip</a>
+      <a class="brand" href="#home" aria-label="PaperClip home">
+        <svg class="brand-mark" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="url(#clip-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <defs><linearGradient id="clip-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4c5fe8"/><stop offset="1" stop-color="#ff5fa8"/></linearGradient></defs>
+          <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+        </svg>
+        <span>PaperClip</span>
+      </a>
       <nav id="main-nav" aria-label="Main"></nav>
+      <div class="rail-user">
+        <span class="avatar" id="rail-avatar" aria-hidden="true">?</span>
+        <div><p id="rail-name"><b>Your name</b></p><p class="muted">Student account</p></div>
+      </div>
     </aside>
     <div class="content">
       <header class="topbar">
         <div class="field search">
-          <label class="sr-only" for="global-search">Search projects and people</label>
-          <input id="global-search" type="search" placeholder="Search projects or people" />
+          <label class="sr-only" for="global-search">Search projects</label>
+          <input id="global-search" type="search" placeholder="Search your projects" />
         </div>
-        <span class="avatar" id="topbar-avatar" aria-label="Your account">?</span>
+        <span class="avatar" id="topbar-avatar" role="img" aria-label="Your account">?</span>
       </header>
       <main id="view" tabindex="-1"></main>
     </div>
