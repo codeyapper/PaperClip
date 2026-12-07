@@ -3,106 +3,71 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PaperClip — Find projects. Build teams. Create together.</title>
+  <title>PaperClip — Find your team. Build your project.</title>
   <link rel="icon" type="image/svg+xml" href="assets/logo/paperclip.svg" />
-  <link rel="stylesheet" href="css/legacy.css" />
+  <link rel="stylesheet" href="css/public.css" />
 </head>
 <body>
-  <div class="page-wrapper">
-    <!-- Navigation Bar -->
-    <header class="navbar">
-      <a href="index.html" class="brand-logo">PaperClip</a>
-
-      <div class="nav-right">
-        <nav class="nav-links" aria-label="Primary navigation">
-          <a href="#home" class="nav-item active">Home</a>
-          <a href="#projects" class="nav-item">Projects</a>
-          <a href="#about" class="nav-item">About</a>
-        </nav>
-
-        <a href="login.html" class="btn btn-primary btn-login">Login</a>
-      </div>
+  <div class="public-shell">
+    <header class="public-nav">
+      <a class="brand" href="index.html">
+        <img src="assets/logo/paperclip.svg" width="24" height="24" alt="" />
+        <span>PaperClip</span>
+      </a>
+      <nav class="public-links" aria-label="Primary">
+        <a href="#projects">Projects</a>
+        <a href="#features">How it works</a>
+        <a href="login.html" class="btn btn-glass">Log in</a>
+        <a href="signup.html" class="btn btn-primary">Get started</a>
+      </nav>
     </header>
 
-    <!-- Main Hero Section -->
-    <main id="home">
-      <section class="hero-section">
-        <!-- Soft Slate Background Block -->
-        <div class="hero-backdrop" aria-hidden="true"></div>
-
-        <div class="hero-grid">
-          <!-- Left Column -->
-          <div class="hero-copy">
-            <p class="eyebrow">A SPACE TO CREATE TOGETHER</p>
-            <h1 class="hero-title">
-              Find projects.<br />
-              Build teams.<br />
-              Create together.
-            </h1>
-            <p class="hero-subtitle">
-              A space for students to discover projects, connect with teammates and collaborate on ideas.
-            </p>
-
-            <div class="hero-actions">
-              <a href="app.html#explore" class="btn btn-primary">Explore Projects</a>
-              <a href="signup.html" class="btn btn-secondary">Get Started</a>
-            </div>
+    <main class="landing-main">
+      <section class="panel landing-hero">
+        <div class="stack">
+          <span class="chip" data-status="progress">University project hub</span>
+          <h1 class="landing-title">Find your team.<br />Build <em>together.</em></h1>
+          <p class="muted" style="max-width:480px">
+            Discover semester projects, match with classmates who complement your skills, and manage tasks in one shared workspace.
+          </p>
+          <div class="row" style="margin-top:8px">
+            <a href="signup.html" class="btn btn-primary">Create free account</a>
+            <a href="login.html" class="btn btn-glass">Log in to workspace</a>
           </div>
-
-          <!-- Right Column: Featured Student Projects -->
-          <aside class="featured-panel" id="projects" aria-label="Explore student projects">
-            <div class="featured-header">
-              <h2>Explore student projects</h2>
-              <p>A few ideas looking for a team</p>
-            </div>
-
-            <div class="featured-divider"></div>
-
-            <div class="featured-list" id="featuredProjectsList">
-              <!-- Populated by js/pages/landing.js -->
-            </div>
-
-            <a href="app.html#explore" class="browse-all-card">
-              <span>Browse all projects</span>
-              <span aria-hidden="true">&rarr;</span>
-            </a>
-          </aside>
         </div>
+
+        <aside class="panel stack" id="projects" style="background:rgba(255,255,255,0.75)">
+          <div>
+            <h2 class="section-title">Open student projects</h2>
+            <p class="muted" style="font-size:13px;margin-top:4px">Teams currently looking for collaborators</p>
+          </div>
+          <div class="stack" id="featuredProjectsList"></div>
+          <a href="login.html" class="btn btn-glass" style="width:100%">Browse all projects &rarr;</a>
+        </aside>
       </section>
 
-      <!-- Features Section -->
-      <section class="features-section" id="about">
-        <div class="features-header">
-          <h2>What you can do with PaperClip</h2>
-          <p>Everything you need to take an idea from discovery to teamwork.</p>
-        </div>
-
-        <div class="features-grid">
-          <article class="feature-card">
-            <span class="feature-number">01</span>
-            <h3>Discover Projects</h3>
-            <p>Find projects that interest you and match your goals.</p>
-          </article>
-
-          <article class="feature-card">
-            <span class="feature-number">02</span>
-            <h3>Connect with Students</h3>
-            <p>Meet people with similar interests and complementary skills.</p>
-          </article>
-
-          <article class="feature-card">
-            <span class="feature-number">03</span>
-            <h3>Build Together</h3>
-            <p>Share tasks, work as a team and make steady progress.</p>
-          </article>
-        </div>
+      <section class="grid-cards" id="features" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+        <article class="panel stack">
+          <span class="chip" data-status="planning">01 &middot; Discover</span>
+          <h3>Explore academic projects</h3>
+          <p class="muted">Filter semester ideas by tech stack and find teams that need your exact skills.</p>
+        </article>
+        <article class="panel stack">
+          <span class="chip" data-status="progress">02 &middot; Collaborate</span>
+          <h3>Form teams &amp; track tasks</h3>
+          <p class="muted">Manage join requests, assign tasks, and keep deadlines out of scattered group chats.</p>
+        </article>
+        <article class="panel stack">
+          <span class="chip" data-status="ontrack">03 &middot; Plan</span>
+          <h3>AI project blueprints</h3>
+          <p class="muted">Turn a rough project idea into a tech stack and milestone list in one click.</p>
+        </article>
       </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="site-footer">
-      <span class="footer-brand">PaperClip</span>
-      <span class="footer-tagline">Connect. Collaborate. Create.</span>
+    <footer class="public-footer">
+      <span><b>PaperClip</b> &middot; Find your team. Build your project. Track your progress.</span>
+      <a href="login.html">Student portal &rarr;</a>
     </footer>
   </div>
   <script type="module" src="js/pages/landing.js"></script>

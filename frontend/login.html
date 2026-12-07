@@ -1,50 +1,53 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Log In to PaperClip</title>
-    <link rel="icon" type="image/svg+xml" href="assets/logo/paperclip.svg">
-    <link rel="stylesheet" href="css/legacy.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log In | PaperClip</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo/paperclip.svg" />
+  <link rel="stylesheet" href="css/public.css" />
 </head>
-
 <body>
-
-    <header>
-        <nav class="navbar">
-            <h2 class="logo">PaperClip</h2>
-        </nav>
+  <div class="public-shell">
+    <header class="public-nav">
+      <a class="brand" href="index.html">
+        <img src="assets/logo/paperclip.svg" width="24" height="24" alt="" />
+        <span>PaperClip</span>
+      </a>
+      <div class="public-links">
+        <a href="index.html">Home</a>
+        <a href="signup.html" class="btn btn-glass">Sign up</a>
+      </div>
     </header>
 
-    <main>
-        <section class="login-container">
-            <h2>Log In to PaperClip</h2>
+    <main class="auth-main">
+      <section class="panel auth-card stack">
+        <div>
+          <span class="chip" data-status="progress">Welcome back</span>
+          <h1 style="margin-top:8px">Log in to PaperClip</h1>
+          <p class="muted" style="font-size:13.5px;margin-top:4px">Enter your student details to open your workspace.</p>
+        </div>
 
-            <form class="login-form">
-                <div class="form-group">
-                    <label for="email">Email address</label>
-                    <input type="email" id="email" name="email" required>
-                </div>
+        <form class="login-form stack">
+          <div class="field">
+            <label for="email">University email</label>
+            <input type="email" id="email" name="email" placeholder="you@university.edu" required />
+          </div>
 
-                <div class="form-group">
-                    <label for="password">Password</label>
-                    <input type="password" id="password" name="password" required>
-                </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="••••••••" required />
+          </div>
 
-                <button type="submit" class="login-submit-btn">
-                    Login
-                </button>
+          <button type="submit" class="btn btn-primary" style="width:100%">Log in</button>
+        </form>
 
-                <a href="#" class="forgot-password">Forgot password?</a>
-            </form>
-
-            <div class="signup-link">
-                <p>Don't have an account? <a href="signup.html">Sign up.</a></p>
-            </div>
-        </section>
+        <p class="muted" style="text-align:center;font-size:13.5px">
+          Don't have an account? <a href="signup.html"><b>Create one</b></a>
+        </p>
+      </section>
     </main>
-    <script type="module" src="js/pages/auth.js"></script>
+  </div>
+  <script type="module" src="js/pages/auth.js"></script>
 </body>
-
 </html>

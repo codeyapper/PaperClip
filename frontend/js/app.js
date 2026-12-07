@@ -1,19 +1,22 @@
 import { renderDashboard } from "./views/dashboard.js";
+import { renderExplore } from "./views/explore.js";
+import { renderTeams } from "./views/teams.js";
+import { renderAssistant } from "./views/assistant.js";
+import { renderAnalytics } from "./views/analytics.js";
+import { renderProfile } from "./views/profile.js";
 import { mountOrbs } from "./components/ascii-orb.js";
 import { getCurrentUser } from "./services/api.js";
 import { getUserInitials } from "./utils/text.js";
 
-// One list drives the sidebar, the mobile tab bar and the router.
-// "view" is the function that fills <main>. Pages not built yet use the placeholder.
 const routes = [
   { id: "home", label: "Home", tab: true, view: renderDashboard },
-  { id: "explore", label: "Explore", tab: true },
-  { id: "teams", label: "My teams", tab: true },
-  { id: "assistant", label: "Assistant", tab: true },
-  { id: "analytics", label: "Analytics", tab: false },
-  { id: "profile", label: "Profile", tab: true },
+  { id: "explore", label: "Explore", tab: true, view: renderExplore },
+  { id: "teams", label: "My teams", tab: true, view: renderTeams },
+  { id: "assistant", label: "Assistant", tab: true, view: renderAssistant },
+  { id: "analytics", label: "Analytics", tab: false, view: renderAnalytics },
+  { id: "profile", label: "Profile", tab: true, view: renderProfile },
 ];
-// The sidebar groups the same routes into collapsible sections.
+
 const groups = [
   { label: "Workspace", ids: ["home", "explore", "teams", "assistant"] },
   { label: "Your space", ids: ["profile", "analytics"] },
@@ -29,9 +32,38 @@ document.getElementById("main-nav").innerHTML = groups
   .join("");
 document.getElementById("tab-nav").innerHTML = routes.filter((r) => r.tab).map(link).join("");
 
-function renderPlaceholder(root, label) {
-  root.innerHTML = `<section class="panel stack"><h1 class="section-title">${label}</h1><p class="muted">This page is built in the next step.</p></section>`;
-}
+// Inject Profile & Logout dropdown into topbar
+const topbar = document.querySelector(".topbar");
+const menu = document.createElement("div");
+menu.className = "account-menu";
+menu.hidden = true;
+menu.innerHTML = `
+  <a href="#profile" id="menu-profile">Profile &amp; settings</a>
+  <button type="button" class="danger" id="menu-logout">Log out</button>
+`;
+topbar.appendChild(menu);
+
+const topAvatar = document.getElementById("topbar-avatar");
+const railUser = document.querySelector(".rail-user");
+
+topAvatar.setAttribute("role", "button");
+topAvatar.setAttribute("tabindex", "0");
+topAvatar.setAttribute("title", "Account menu");
+
+topAvatar.addEventListener("click", (e) => {
+  e.stopPropagation();
+  menu.hidden = !menu.hidden;
+});
+railUser.addEventListener("click", () => {
+  location.hash = "#profile";
+});
+document.addEventListener("click", () => {
+  menu.hidden = true;
+});
+menu.querySelector("#menu-logout").addEventListener("click", () => {
+  localStorage.removeItem("paperclipFullName");
+  window.location.href = "login.html";
+});
 
 async function navigate() {
   const route = byId(location.hash.slice(1)) || routes[0];
@@ -40,17 +72,16 @@ async function navigate() {
     else a.removeAttribute("aria-current");
   });
   document.title = `${route.label} | PaperClip`;
-  search.oninput = null; // each view decides what the search box does
+  search.oninput = null;
   search.value = "";
   if (route.view) await route.view(view);
-  else renderPlaceholder(view, route.label);
   mountOrbs(view);
-  view.focus({ preventScroll: true }); // keyboard and screen-reader users land on the new page
+  view.focus({ preventScroll: true });
 }
 
 getCurrentUser().then((u) => {
   const initials = getUserInitials(u.name);
-  document.getElementById("topbar-avatar").textContent = initials;
+  topAvatar.textContent = initials;
   document.getElementById("rail-avatar").textContent = initials;
   document.querySelector("#rail-name b").textContent = u.name;
 });

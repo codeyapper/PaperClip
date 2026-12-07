@@ -12,17 +12,18 @@ const navItems = document.querySelectorAll(".nav-item");
 featuredProjectsList.innerHTML = featuredProjects
   .map(
     (project) => `
-    <article class="featured-card">
-      <div class="featured-card-left">
+  <article class="featured-item">
+      <div class="row">
         <span class="project-index">${escapeHTML(project.number)}</span>
         <div>
-          <h3 class="featured-card-title">${escapeHTML(project.title)}</h3>
-          <p class="featured-card-meta">${escapeHTML(project.category)} &middot; ${escapeHTML(project.membersNeeded)}</p>
+          <h3 style="font-size:14.5px">${escapeHTML(project.title)}</h3>
+          <p class="muted" style="font-size:12.5px">${escapeHTML(project.category)} &middot; ${escapeHTML(project.membersNeeded)}</p>
         </div>
       </div>
-      <a href="${escapeHTML(project.url)}" class="view-link">View</a>
+      <a href="login.html" class="btn btn-glass" style="min-height:32px;padding:0 12px">View</a>
     </article>`
   )
+
   .join("");
 
 navItems.forEach((link) => {

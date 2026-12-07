@@ -1,0 +1,118 @@
+@import url("main.css");
+
+.public-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: var(--s-5) var(--s-6);
+}
+
+.public-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--s-3) var(--s-5);
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.public-links {
+  display: flex;
+  align-items: center;
+  gap: var(--s-5);
+}
+
+.public-links a {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.public-links a:hover {
+  color: var(--primary);
+}
+
+/* Landing Hero */
+.landing-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+  margin-top: var(--s-6);
+}
+
+.landing-hero {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--s-6);
+  align-items: center;
+}
+
+.landing-title {
+  font: 600 clamp(2rem, 3.6vw, 2.9rem) / 1.15 var(--font-display);
+  margin-top: var(--s-2);
+}
+
+.landing-title em {
+  font: italic 400 1.2em var(--font-accent);
+}
+
+.featured-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--r-card);
+}
+
+.project-index {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #dcd5f9;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Auth Centered Card (Login & Sign Up) */
+.auth-main {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: var(--s-6) 0;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+}
+
+.auth-card h1 {
+  font: 600 1.45rem/1.25 var(--font-display);
+}
+
+.public-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--s-6);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+@media (max-width: 860px) {
+  .public-shell { padding: var(--s-4); }
+  .landing-hero { grid-template-columns: 1fr; }
+}

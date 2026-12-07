@@ -1,21 +1,21 @@
 
 /* 1. TOKENS: every color, size and font lives here, so the whole look can change in one place */
 :root {
-  --bg-base: #f2f4fa; --blob-pink: #fbddeb; --blob-blue: #d3e6ff; --blob-mint: #d8f5ea;
-  --ink: #1b2447; --muted: #55607f; --line: #cfd6ea;
-  --primary: #4c5fe8; --primary-deep: #3b4bd0;
-  --pink: #ff5fa8; --blue: #8cc3ff; --mint: #5ee0c8; --butter: #ffe08a;
-  --glass: rgba(255, 255, 255, 0.55); --glass-edge: rgba(255, 255, 255, 0.7);
-  --shadow: 0 10px 30px rgba(60, 80, 160, 0.14);
+  --bg-base: #ede7fa; --blob-pink: #f8d7ec; --blob-blue: #cfe2ff; --blob-mint: #d6f5ec;
+  --ink: #2a2461; --muted: #5f5b8a; --line: #d5cfee;
+  --primary: #6f5de2; --primary-deep: #5846c9;
+  --pink: #f472b6; --blue: #7aa7ff; --mint: #22b088; --butter: #ffe494;
+  --glass: rgba(255, 255, 255, 0.58); --glass-edge: rgba(255, 255, 255, 0.78);
+  --shadow: 0 8px 24px rgba(42, 36, 97, 0.09);
   --holo: linear-gradient(120deg, #ff9ade, #b9a6ff, #8fd6ff, #9bffe0);
-  --r-panel: 28px; --r-card: 20px; --r-field: 14px;
-  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px;
+  --r-panel: 22px; --r-card: 16px; --r-field: 12px;
+  --s-1: 4px; --s-2: 6px; --s-3: 10px; --s-4: 14px; --s-5: 18px; --s-6: 24px; --s-7: 36px;
   --font-display: "Unbounded", system-ui, sans-serif;
   --font-accent: "Instrument Serif", Georgia, serif;
   --font-ui: "Manrope", system-ui, sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --ease: cubic-bezier(0.2, 0.7, 0.2, 1); --t-fast: 160ms; --t-panel: 240ms;
-  --sparkle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10C7.4 11.4 11.4 7.4 12 2z'/%3E%3C/svg%3E");
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1); --t-fast: 160ms; --t-panel: 220ms;
+  --clip-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48'/%3E%3C/svg%3E");
   --clip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 60' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M8 42V14a6 6 0 0 1 12 0v32a9 9 0 0 1-18 0V18'/%3E%3C/svg%3E");
 }
 
