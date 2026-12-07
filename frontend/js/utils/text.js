@@ -1,8 +1,6 @@
-// Small text helpers. Nothing here touches the page (the DOM),
-// so any file can import them safely.
-
+// Small text helpers. Nothing here touches the page (the DOM), so any file can import them safely.
 export function escapeHTML(str) {
-  return str
+  return String(str)
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
@@ -22,8 +20,6 @@ export function formatFullName(rawValue) {
 
 export function getUserInitials(fullName) {
   const parts = fullName.trim().split(/\s+/);
-  if (parts.length === 1) {
-    return parts[0].slice(0, 2).toUpperCase();
-  }
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
