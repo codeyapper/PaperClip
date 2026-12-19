@@ -1,0 +1,7 @@
+node_modules/
+.env
+data/*.db
+data/*.db-shm
+data/*.db-wal
+# in testing a lockfile made a later npm install try to compile better-sqlite3 (fails without build tools); everyone runs a fresh npm install instead
+package-lock.json
