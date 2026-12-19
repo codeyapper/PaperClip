@@ -1,16 +1,24 @@
+
 import { renderDashboard } from "./views/dashboard.js";
 import { renderExplore } from "./views/explore.js";
+import { renderProjectDetails } from "./views/project-details.js";
 import { renderTeams } from "./views/teams.js";
 import { renderAssistant } from "./views/assistant.js";
 import { renderAnalytics } from "./views/analytics.js";
 import { renderProfile } from "./views/profile.js";
 import { mountOrbs } from "./components/ascii-orb.js";
-import { getCurrentUser } from "./services/api.js";
-import { getUserInitials } from "./utils/text.js";
+import { getCurrentUser, isLoggedIn, logout } from "./services/api.js";
+import { getUserInitials, escapeHTML } from "./utils/text.js";
+
+if (!isLoggedIn()) {
+  location.replace("login.html");
+  await new Promise(() => {});
+}
 
 const routes = [
   { id: "home", label: "Home", tab: true, view: renderDashboard },
   { id: "explore", label: "Explore", tab: true, view: renderExplore },
+  { id: "project", label: "Project", tab: false, view: renderProjectDetails },
   { id: "teams", label: "My teams", tab: true, view: renderTeams },
   { id: "assistant", label: "Assistant", tab: true, view: renderAssistant },
   { id: "analytics", label: "Analytics", tab: false, view: renderAnalytics },
@@ -32,7 +40,6 @@ document.getElementById("main-nav").innerHTML = groups
   .join("");
 document.getElementById("tab-nav").innerHTML = routes.filter((r) => r.tab).map(link).join("");
 
-// Inject Profile & Logout dropdown into topbar
 const topbar = document.querySelector(".topbar");
 const menu = document.createElement("div");
 menu.className = "account-menu";
@@ -61,7 +68,7 @@ document.addEventListener("click", () => {
   menu.hidden = true;
 });
 menu.querySelector("#menu-logout").addEventListener("click", () => {
-  localStorage.removeItem("paperclipFullName");
+  logout();
   window.location.href = "login.html";
 });
 
@@ -74,7 +81,11 @@ async function navigate() {
   document.title = `${route.label} | PaperClip`;
   search.oninput = null;
   search.value = "";
-  if (route.view) await route.view(view);
+  try {
+    if (route.view) await route.view(view);
+  } catch (err) {
+    view.innerHTML = `<section class="panel stack"><h1 class="section-title">We could not load this page</h1><p class="muted">${escapeHTML(err.message)}</p></section>`;
+  }
   mountOrbs(view);
   view.focus({ preventScroll: true });
 }
@@ -84,6 +95,7 @@ getCurrentUser().then((u) => {
   topAvatar.textContent = initials;
   document.getElementById("rail-avatar").textContent = initials;
   document.querySelector("#rail-name b").textContent = u.name;
-});
+}).catch(() => {});
+
 window.addEventListener("hashchange", navigate);
 navigate();
