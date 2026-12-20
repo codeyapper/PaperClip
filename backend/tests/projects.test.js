@@ -36,12 +36,14 @@ test("explore lists everything, mine lists only my projects, one project can be 
 });
 
 test("only the owner can edit or delete a project", async () => {
-  const { body: p } = await call(s.base, "/projects", { method: "POST", token: ana.token, body: { title: "Edit Me Now" } });
-  assert.equal((await call(s.base, `/projects/${p.id}`, { method: "PUT", token: ben.token, body: { title: "Hacked title" } })).status, 403);
+  const { body: p } = await call(s.base, "/projects", { method: "POST", token: ana.token, body: { title: "Edit Me Now", initialTasks: ["Test cascade task"] } });  assert.equal((await call(s.base, `/projects/${p.id}`, { method: "PUT", token: ben.token, body: { title: "Hacked title" } })).status, 403);
   const edit = await call(s.base, `/projects/${p.id}`, { method: "PUT", token: ana.token, body: { title: "Edited Title", status: "progress" } });
   assert.equal(edit.body.title, "Edited Title");
   assert.equal(edit.body.statusLabel, "In progress");
   assert.equal((await call(s.base, `/projects/${p.id}`, { method: "DELETE", token: ben.token })).status, 403);
   assert.equal((await call(s.base, `/projects/${p.id}`, { method: "DELETE", token: ana.token })).status, 204);
+    assert.equal(s.db.prepare("SELECT COUNT(*) AS n FROM tasks WHERE project_id = ?").get(p.id).n, 0);
+  assert.equal(s.db.prepare("SELECT COUNT(*) AS n FROM deadlines WHERE project_id = ?").get(p.id).n, 0);
+  assert.equal(s.db.prepare("SELECT COUNT(*) AS n FROM project_members WHERE project_id = ?").get(p.id).n, 0);
   assert.equal((await call(s.base, `/projects/${p.id}`, { token: ana.token })).status, 404);
 });

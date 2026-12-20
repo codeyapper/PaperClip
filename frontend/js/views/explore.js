@@ -44,10 +44,10 @@ export async function renderExplore(root) {
               <div class="cover" data-tone="${p.tone}">
                 <span class="chip" data-status="${p.status}">${openSpots} spot${openSpots === 1 ? "" : "s"} left</span>
               </div>
-              <div class="card-body stack">
-                <div>
-                  <h3 class="project-title">${escapeHTML(p.title)}</h3>
-                  <small class="muted">Led by ${escapeHTML(p.ownerName)} &middot; Due ${fmt(p.due)}</small>
+          <div class="card-body stack">
+  <div>
+    <h3 class="project-title"><a href="#project" data-view-project="${p.id}" style="color:inherit;text-decoration:none">${escapeHTML(p.title)}</a></h3>
+    <small class="muted">Led by ${escapeHTML(p.ownerName)} &middot; Due ${fmt(p.due)}</small>
                 </div>
                 <p style="font-size:14px">${escapeHTML(p.description)}</p>
                 <div class="row" style="gap:6px">
@@ -131,6 +131,8 @@ export async function renderExplore(root) {
   });
 
   root.querySelector("#explore-grid").addEventListener("click", async (e) => {
+    const viewLink = e.target.closest("[data-view-project]");
+if (viewLink) sessionStorage.setItem("paperclipViewProject", viewLink.dataset.viewProject);
     const joinBtn = e.target.closest("[data-join]");
     if (!joinBtn) return;
     await requestToJoinProject(Number(joinBtn.dataset.join));

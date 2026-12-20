@@ -106,7 +106,11 @@
 }
 .card-body { padding: var(--s-4); }
 .card-foot { display: flex; align-items: center; justify-content: space-between; padding: 0 var(--s-4) var(--s-4); }
-.project-title { font: 700 14.5px/1.3 var(--font-ui); }
+.project-title {
+  font: 700 14.5px/1.3 var(--font-ui);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
 
 /* COMPACT STICKY NOTE WITH PAPER CLIP */
 .sticky {

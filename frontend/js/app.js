@@ -7,7 +7,7 @@ import { renderAssistant } from "./views/assistant.js";
 import { renderAnalytics } from "./views/analytics.js";
 import { renderProfile } from "./views/profile.js";
 import { mountOrbs } from "./components/ascii-orb.js";
-import { getCurrentUser, isLoggedIn, logout } from "./services/api.js";
+import { getCurrentUser, getProfileAvatar, isLoggedIn, logout } from "./services/api.js";
 import { getUserInitials, escapeHTML } from "./utils/text.js";
 
 if (!isLoggedIn()) {
@@ -90,10 +90,16 @@ async function navigate() {
   view.focus({ preventScroll: true });
 }
 
-getCurrentUser().then((u) => {
+getCurrentUser().then(async (u) => {
   const initials = getUserInitials(u.name);
-  topAvatar.textContent = initials;
-  document.getElementById("rail-avatar").textContent = initials;
+  const avatarUrl = u.hasAvatar ? await getProfileAvatar() : null;
+
+  const avatarContent = avatarUrl
+    ? `<img src="${avatarUrl}" alt="Profile photo" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`
+    : escapeHTML(initials);
+
+  topAvatar.innerHTML = avatarContent;
+  document.getElementById("rail-avatar").innerHTML = avatarContent;
   document.querySelector("#rail-name b").textContent = u.name;
 }).catch(() => {});
 

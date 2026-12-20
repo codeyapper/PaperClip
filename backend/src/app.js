@@ -9,6 +9,7 @@ import meRoutes from "./routes/me.js";
 import projectRoutes from "./routes/projects.js";
 import joinRequestRoutes from "./routes/joinRequests.js";
 import taskRoutes from "./routes/tasks.js";
+import personalTodoRoutes from "./routes/personalTodos.js";
 import insightRoutes from "./routes/insights.js";
 import assistantRoutes from "./routes/assistant.js";
 
@@ -31,6 +32,7 @@ export function createApp({ db, config }) {
   app.use("/api/projects", projectRoutes(db));
   app.use("/api", joinRequestRoutes(db));
   app.use("/api", taskRoutes(db));
+  app.use("/api", personalTodoRoutes(db));
   app.use("/api", insightRoutes(db));
   app.use("/api/assistant", assistantRoutes());
 

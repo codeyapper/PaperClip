@@ -1,4 +1,13 @@
-import { getCurrentUser, getMyProjects, getTasks, getDeadlines, setTaskDone } from "../services/api.js";
+import {
+  getCurrentUser,
+  getMyProjects,
+  getTasks,
+  getDeadlines,
+  getPersonalTodos,
+  addPersonalTodo,
+  updatePersonalTodo,
+  deletePersonalTodo,
+} from "../services/api.js";
 import { escapeHTML } from "../utils/text.js";
 
 const fmt = (d) => d.toLocaleDateString("en", { month: "short", day: "numeric" });
@@ -27,12 +36,25 @@ function projectCard(p) {
 }
 
 export async function renderDashboard(root) {
-  const [user, projects, tasks, deadlines] = await Promise.all([getCurrentUser(), getMyProjects(), getTasks(), getDeadlines()]);
-  const firstName = user.name.split(" ")[0];
+  const [user, projects, tasks, deadlines, personalTodos] = await Promise.all([
+  getCurrentUser(),
+  getMyProjects(),
+  getTasks(),
+  getDeadlines(),
+  getPersonalTodos(),
+]);
+const firstName = user.name?.trim().split(/\s+/)[0] || "there";
   const openCount = tasks.filter((t) => !t.done).length;
 
-  const taskItems = tasks.map((t) => `
-    <li><label><input type="checkbox" data-task="${t.id}" ${t.done ? "checked" : ""} /><span>${escapeHTML(t.title)}</span><small>${escapeHTML(t.due)}</small></label></li>`).join("");
+  const personalTodoItems = personalTodos.map((todo) => `
+  <li class="personal-todo-item">
+    <label>
+      <input type="checkbox" data-personal-todo="${todo.id}" ${todo.completed ? "checked" : ""} />
+      <span>${escapeHTML(todo.title)}</span>
+    </label>
+    <button type="button" class="todo-delete" data-delete-todo="${todo.id}" aria-label="Delete ${escapeHTML(todo.title)}">&times;</button>
+  </li>
+`).join("");
   const deadlineItems = deadlines.map((d) => `
     <li class="deadline" style="--bar:${d.bar}"><div><b>${escapeHTML(d.title)}</b><small>${escapeHTML(d.project)}, ${fmt(d.due)}</small></div></li>`).join("");
 
@@ -41,7 +63,7 @@ export async function renderDashboard(root) {
       <section class="panel hero span-8" aria-label="Welcome">
         <div>
           <h1>${greeting()}<br /><em>${escapeHTML(firstName)}</em></h1>
-          <p style="margin-top:8px"><span id="hero-open">${openCount}</span> tasks left today. Keep creating, one project at a time.</p>
+          <p style="margin-top:8px"><span id="hero-open">${openCount}</span> open tasks. Keep creating, one project at a time.</p>
           <div class="row" style="margin-top:14px">
             <a class="btn btn-primary" href="#explore">New project</a>
             <a class="btn btn-glass" href="#explore">Find a team</a>
@@ -52,10 +74,28 @@ export async function renderDashboard(root) {
 
       <div class="span-4 stack" style="display:flex;flex-direction:column;align-items:center">
         <p class="sticky">Small steps make big progress.</p>
-        <section class="window" style="width:100%" aria-labelledby="todo-h">
-          <div class="window-bar"><h2 id="todo-h" style="font:inherit">To-do</h2><span aria-hidden="true"><i></i><i></i></span></div>
-          <ul class="tasks">${taskItems}</ul>
-        </section>
+        <section class="window personal-todo-window" style="width:100%" aria-labelledby="todo-h">
+  <div class="window-bar">
+    <h2 id="todo-h" style="font:inherit">My To-do</h2>
+    <span aria-hidden="true"><i></i><i></i></span>
+  </div>
+
+  <form id="personal-todo-form" class="personal-todo-form">
+    <input
+      type="text"
+      id="personal-todo-input"
+      placeholder="Add a personal task..."
+      maxlength="120"
+      required
+      aria-label="New personal task"
+    />
+    <button type="submit" aria-label="Add task">+</button>
+  </form>
+
+  <ul class="tasks personal-todo-list" id="personal-todo-list">
+    ${personalTodoItems || '<li class="muted">No personal tasks yet. Add one above!</li>'}
+  </ul>
+</section>
       </div>
 
       <section class="span-8" aria-labelledby="projects-h" style="margin-top:-40px">
@@ -72,12 +112,58 @@ export async function renderDashboard(root) {
       </section>
     </div>`;
 
-  root.querySelector(".tasks").addEventListener("change", async (event) => {
-    const box = event.target.closest("input[data-task]");
-    if (!box) return;
-    await setTaskDone(Number(box.dataset.task), box.checked);
-    const current = await getTasks();
-    root.querySelector("#hero-open").textContent = current.filter((t) => !t.done).length;
+  const todoList = root.querySelector("#personal-todo-list");
+  const todoForm = root.querySelector("#personal-todo-form");
+  const todoInput = root.querySelector("#personal-todo-input");
+
+  function renderPersonalTodos() {
+    todoList.innerHTML = personalTodos.length
+      ? personalTodos.map((todo) => `
+          <li class="personal-todo-item">
+            <label>
+              <input type="checkbox" data-personal-todo="${todo.id}" ${todo.completed ? "checked" : ""} />
+              <span>${escapeHTML(todo.title)}</span>
+            </label>
+            <button type="button" class="todo-delete" data-delete-todo="${todo.id}" aria-label="Delete ${escapeHTML(todo.title)}">&times;</button>
+          </li>
+        `).join("")
+      : '<li class="muted">No personal tasks yet. Add one above!</li>';
+  }
+
+  todoForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const title = todoInput.value.trim();
+    if (!title) return;
+
+    const todo = await addPersonalTodo(title);
+    personalTodos.unshift(todo);
+    todoInput.value = "";
+    renderPersonalTodos();
+  });
+
+  todoList.addEventListener("change", async (event) => {
+    const checkbox = event.target.closest("[data-personal-todo]");
+    if (!checkbox) return;
+
+    const todo = personalTodos.find((item) => item.id === Number(checkbox.dataset.personalTodo));
+    if (!todo) return;
+
+    await updatePersonalTodo(todo.id, checkbox.checked);
+    todo.completed = checkbox.checked;
+    renderPersonalTodos();
+  });
+
+  todoList.addEventListener("click", async (event) => {
+    const button = event.target.closest("[data-delete-todo]");
+    if (!button) return;
+
+    const id = Number(button.dataset.deleteTodo);
+    await deletePersonalTodo(id);
+
+    const index = personalTodos.findIndex((todo) => todo.id === id);
+    if (index !== -1) personalTodos.splice(index, 1);
+
+    renderPersonalTodos();
   });
 
   const grid = root.querySelector("#project-grid");

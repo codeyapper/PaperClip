@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PaperClip — Find your team. Build your project.</title>
+  <title>PaperClip � Find your team. Build your project.</title>
   <link rel="icon" type="image/svg+xml" href="assets/logo/paperclip.svg" />
   <link rel="stylesheet" href="css/public.css" />
 </head>
@@ -14,18 +14,20 @@
         <img src="assets/logo/paperclip.svg" width="24" height="24" alt="" />
         <span>PaperClip</span>
       </a>
+
       <nav class="public-links" aria-label="Primary">
-        <a href="#projects">Projects</a>
-        <a href="#features">How it works</a>
+        <a href="#home">Home</a>
+        <a href="#vision">Vision</a>
+        <a href="#contact">Contact</a>
         <a href="login.html" class="btn btn-glass">Log in</a>
         <a href="signup.html" class="btn btn-primary">Get started</a>
       </nav>
     </header>
 
     <main class="landing-main">
-      <section class="panel landing-hero">
+      <section class="panel landing-hero" id="home">
         <div class="stack">
-          <span class="chip" data-status="progress">University project hub</span>
+          <span class="chip" data-status="progress">Open to every student</span>
           <h1 class="landing-title">Find your team.<br />Build <em>together.</em></h1>
           <p class="muted" style="max-width:480px">
             Discover semester projects, match with classmates who complement your skills, and manage tasks in one shared workspace.
@@ -63,13 +65,60 @@
           <p class="muted">Turn a rough project idea into a tech stack and milestone list in one click.</p>
         </article>
       </section>
+
+      <section class="panel landing-info stack" id="vision">
+      
+        <h2 class="section-title">Why PaperClip exists</h2>
+        <p class="muted">
+          Great university projects start with great collaboration. But finding the right teammates,
+          sharing responsibilities, and keeping track of deadlines can become scattered across chats
+          and documents.
+        </p>
+        <p class="muted">
+          PaperClip brings the process together in one student-focused space: discover projects,
+          connect with people who share your interests, build teams, and turn ideas into completed work.
+        </p>
+      </section>
+
+      <section class="panel landing-info stack" id="contact">
+        
+        <h2 class="section-title">Get in touch</h2>
+        <p class="muted">Questions, ideas, or feedback? Reach out to the PaperClip team.</p>
+        <div class="contact-list">
+          <a href="mailto:emanfatimash23@gmail.com">emanfatimash23@gmail.com</a>
+          <a href="mailto:alihakhalid81@gmail.com">alihakhalid81@gmail.com</a>
+        </div>
+      </section>
     </main>
 
     <footer class="public-footer">
-      <span><b>PaperClip</b> &middot; Find your team. Build your project. Track your progress.</span>
-      <a href="login.html">Student portal &rarr;</a>
+      <div class="footer-column">
+        <b>PaperClip</b>
+        <p>Find your team. Build your project. Track your progress.</p>
+      </div>
+      <div class="footer-column">
+        <b>Explore</b>
+        <a href="#home">Home</a>
+        <a href="#vision">Our vision</a>
+        <a href="#projects">Student projects</a>
+      </div>
+      <div class="footer-column">
+        <b>Get started</b>
+        <a href="signup.html">Create an account</a>
+        <a href="login.html">Student portal</a>
+        <a href="#contact">Contact the team</a>
+      </div>
     </footer>
   </div>
+
   <script type="module" src="js/pages/landing.js"></script>
 </body>
 </html>
+
+
+
+
+
+
+
+
