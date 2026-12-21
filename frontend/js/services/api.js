@@ -4,3 +4,4 @@ export * from "./projectsApi.js";
 export * from "./workspaceApi.js";
 export * from "./insightsApi.js";
 export { ApiError } from "./http.js";
+export * from "./personalTodosApi.js";

@@ -1,4 +1,5 @@
 import { escapeHTML } from "../utils/text.js";
+import { mountCat } from "../components/ascii-cat.js";
 
 // Sample cards for the landing page. Later these come from services/api.js.
 const featuredProjects = [
@@ -32,3 +33,7 @@ navItems.forEach((link) => {
     link.classList.add("active");
   });
 });
+
+
+mountCat();
+

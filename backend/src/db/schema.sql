@@ -11,9 +11,20 @@ CREATE TABLE IF NOT EXISTS users (
   bio           TEXT NOT NULL DEFAULT '',
   skills        TEXT NOT NULL DEFAULT '[]',          -- JSON array of strings
   interests     TEXT NOT NULL DEFAULT '[]',
+  avatar_data BLOB,
+  avatar_mime TEXT,
   created_at    TEXT NOT NULL DEFAULT (datetime('now'))
 );
+CREATE TABLE IF NOT EXISTS personal_todos (
+  id         INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  title      TEXT NOT NULL,
+  completed  INTEGER NOT NULL DEFAULT 0 CHECK (completed IN (0, 1)),
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
 
+CREATE INDEX IF NOT EXISTS idx_personal_todos_user
+ON personal_todos(user_id);
 CREATE TABLE IF NOT EXISTS projects (
   id            INTEGER PRIMARY KEY AUTOINCREMENT,
   owner_id      INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,

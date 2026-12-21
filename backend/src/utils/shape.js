@@ -8,10 +8,16 @@ export function initials(name) {
 }
 
 export const toUser = (u) => ({
-  id: u.id, name: u.name, email: u.email, department: u.department, semester: u.semester, bio: u.bio,
-  skills: JSON.parse(u.skills), interests: JSON.parse(u.interests),
+  id: u.id,
+  name: u.name,
+  email: u.email,
+  department: u.department,
+  semester: u.semester,
+  bio: u.bio,
+  skills: JSON.parse(u.skills),
+  interests: JSON.parse(u.interests),
+  hasAvatar: Boolean(u.avatar_data && u.avatar_mime),
 });
-
 // "2 hours ago" style labels. SQLite stores UTC as "YYYY-MM-DD HH:MM:SS".
 export function relativeTime(sqliteDate) {
   const seconds = Math.max(0, (Date.now() - new Date(sqliteDate.replace(" ", "T") + "Z").getTime()) / 1000);
