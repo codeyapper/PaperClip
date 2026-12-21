@@ -26,3 +26,5 @@ export async function requestToJoinProject(projectId, note) {
 export const respondToJoinRequest = (requestId, decision) => request(`/join-requests/${requestId}`, { method: "PATCH", body: { decision } });
 export const deleteProject = (id) =>
   request(`/projects/${id}`, { method: "DELETE" });
+export const updateProject = (id, updates) =>
+  request(`/projects/${id}`, { method: "PUT", body: updates });

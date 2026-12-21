@@ -6,7 +6,8 @@ import {
   getTasks,
   addTask,
   updateTaskStatus,
-  deleteProject
+  deleteProject,
+  updateProject
 } from "../services/api.js";
 import { escapeHTML } from "../utils/text.js";
 
@@ -40,13 +41,7 @@ export async function renderTeams(root) {
   );
     return `
       <div class="panel stack" style="padding:var(--s-4)">
-        <div class="row" style="justify-content:space-between;flex-wrap:wrap">
-  <span class="chip" data-status="${activeProject.status}">${activeProject.progress}% complete</span>
-  <div class="row" style="gap:12px">
-    <small class="muted">Role: <b>${isOwner ? "Project Lead (Owner)" : "Team Member"}</b></small>
-    ${isOwner ? `<button type="button" class="btn btn-glass" data-delete-project style="color:#d45b70">Delete project</button>` : ""}
-  </div>
-</div>
+  <h3 class="section-title" style="margin-bottom:var(--s-2)">${title}</h3>
         ${
           colTasks.length
             ? colTasks
@@ -83,7 +78,10 @@ export async function renderTeams(root) {
               .join("")}
           </div>
         </div>
-        <p class="muted">${escapeHTML(activeProject.description)}</p>
+       <div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap">
+  <p class="muted">${escapeHTML(activeProject.description)}</p>
+  ${isOwner ? `<button type="button" class="btn btn-glass" data-edit-project>Edit Project</button>` : ""}
+</div>
         <div class="row" style="justify-content:space-between">
           <span class="chip" data-status="${activeProject.status}">${activeProject.progress}% complete</span>
           <small class="muted">Role: <b>${isOwner ? "Project Lead (Owner)" : "Team Member"}</b></small>
@@ -147,7 +145,10 @@ export async function renderTeams(root) {
 
       <!-- Workspace Task Board -->
       <section class="panel stack">
-        <h2 class="section-title">Project workspace</h2>
+       <div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap">
+  <h2 class="section-title">Project workspace</h2>
+  ${isOwner ? `<button type="button" class="btn btn-glass" data-delete-project style="color:#d45b70">Delete project</button>` : ""}
+</div>
         <form id="add-task-form" class="row">
           <div class="field" style="flex:2;min-width:200px">
             <label class="sr-only" for="t-title">New task</label>
@@ -186,7 +187,34 @@ search.oninput = () => {
   `;
 };
     root.querySelectorAll("[data-select-proj]").forEach((btn) => {
-        const deleteButton = root.querySelector("[data-delete-project]");
+      const editButton = root.querySelector("[data-edit-project]");
+
+if (editButton) {
+  editButton.onclick = async () => {
+    const title = window.prompt("Project name:", activeProject.title);
+    if (title === null) return;
+
+    const description = window.prompt("Project description:", activeProject.description);
+    if (description === null) return;
+
+    if (title.trim().length < 3 || !description.trim()) {
+      window.alert("Enter a project name (at least 3 characters) and description.");
+      return;
+    }
+
+    try {
+      await updateProject(activeProject.id, {
+        title: title.trim(),
+        description: description.trim()
+      });
+
+      await renderTeams(root);
+    } catch (error) {
+      window.alert(error.message || "Could not update project.");
+    }
+  };
+}  
+      const deleteButton = root.querySelector("[data-delete-project]");
 
   if (deleteButton) {
     deleteButton.onclick = async () => {

@@ -98,7 +98,8 @@ const firstName = user.name?.trim().split(/\s+/)[0] || "there";
 </section>
       </div>
 
-      <section class="span-8" aria-labelledby="projects-h" style="margin-top:-40px">
+      <section class="span-8" aria-labelledby="projects-h" style="margin-top:0"
+      >
         <div class="row" style="justify-content:space-between;margin-bottom:var(--s-3)">
           <h2 class="section-title" id="projects-h">Your projects</h2>
           <a href="#explore" style="font-size:13px;font-weight:600">See all</a>
